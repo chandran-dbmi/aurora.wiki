@@ -67,10 +67,10 @@ The summary of files can be seen below
 
 | File_type | No. of files | 
 | -------- | -------- | 
-| BAMs     | 198     | 
-| BAIs     | 198     | 
-| VCFs     | 193     | 
-| Ann VCFs     | 200     | 
+| BAMs     | 209     | 
+| BAIs     | 209     | 
+| VCFs     | 210     | 
+| Ann VCFs     | 211     | 
 | Cellularity & Clonality     | 47     | 
 
 **For WGS, we have the following files:**
