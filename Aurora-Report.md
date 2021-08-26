@@ -453,7 +453,33 @@ The stromal, immune and tumor scores of the SABCS (125) samples in the SABCS dat
 2. The scores for 125 SABCS samples are different between the datasets.
 3. As a sanity check, mapping of file names with aliquot barcodes was rechecked based on the columns names provided by the SABCS dataset. The file mappings were right, and the difference in values is not because of incorrect file mappings.
 
-# 9. Sample Mislabeling
+# 9. Freeze-set
+
+A separate sheet called Files_summary_byBarcodes_08_26_21.xlsx (latest) was created to include samples which were included as part of the analysis. This includes samples for all:
+1. DNA-Seq
+2. RNA-Seq
+3. Methylation
+
+## 9.1. DNA-Seq Freeze-set
+This was provided by Ben and later modified to include pilot samples. 11 pilot samples were analyzed by Ben, which was not part of the original freeze-set. This change happened close 08-18-21.
+
+Ben requested to label the freeze-set samples as WES-Yes. One sample is labeled as WESVCF-Yes, as when it was reanalyzed, only VCF file was provided to us. We are not sure if it was reanalyzed at the BAM level or only at the VCF level.
+
+## 9.2. RNA-Seq Freeze-set
+
+Initially the SABCS dataset was used as freeze set (column K in Detailed sheet). Later we used column L in Detailed sheet for RNA-Seq freeze set, as requested by group (Susana I think). Interestingly both sets had 123 samples.
+
+Susana,later added 6 additional samples to the Detailed column L. We added them to freeze set and in total we had 129 freeze set samples.
+
+In summary:
+1. RSeq_SABCS used column K from Detailed sheet as freeze set
+2. Later, we added RSeq_FreezeSet_123, which included samples from column L from Detailed.
+3. Susana, added 6 more samples making the total count to 129 samples (RSeq_FreezeSet_129)
+
+## 9.3 Methylation Freeze-set
+Initially we had 150 samples, but later 2 more samples were added making the count to 152.
+
+# 10. Sample Mislabeling
 
 ## Dr. Adrian Lee's email (Jun 23, 2020)
 
