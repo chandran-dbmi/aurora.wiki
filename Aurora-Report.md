@@ -31,6 +31,10 @@ Email from Anthony Bryan (09/09/20):
 |AUR-AER5-NT1-A-2-1-R-A742-41| AUR-AER5-TTP2-B-2-1-R-A742-41| 175152357|
 |AUR-AER5-NT1-A-2-1-D-A738-43| AUR-AER5-TTP2-B-2-1-D-A738-43 |175156004|
 
+## 1.2. Samples removed
+
+Two samples: AFUG-TTP1 and AER6-TTM4 were removed from PSC and from further analysis because of QC issues. Adrian's email describing the issue.
+
 # 2. DNA-Seq
 
 ## 2.1. Location
