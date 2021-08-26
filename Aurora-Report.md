@@ -33,7 +33,7 @@ Email from Anthony Bryan (09/09/20):
 
 ## 1.2. Samples removed
 
-Two samples: AFUG-TTP1 and AER6-TTM4 were removed from PSC and from further analysis because of QC issues. Adrian's email describing the issue.
+Two samples: AFUG-TTP1 and AER6-TTM4 were removed from PSC and from further analysis because of QC issues. Adrian's [email](https://github.com/chandran-dbmi/aurora/wiki/Aurora-Report#dr-adrian-lees-email-july-2-2020) describing the issue.
 
 # 2. DNA-Seq
 
