@@ -480,7 +480,7 @@ In summary:
 Initially we had 150 samples, but later 2 more samples were added making the count to 152.
 
 ## 9.4. Notes
-It should be noted that AFUG-TTP1 and AER6-TTM4 samples were removed from Freeze-set as per Adrian's email
+It should be noted that AFUG-TTP1 and AER6-TTM4 samples were removed from Freeze-set as per Adrian's [email](https://github.com/chandran-dbmi/aurora/wiki/Aurora-Report#dr-adrian-lees-email-july-2-2020)
 
 The above sample count reflects this change.
 
