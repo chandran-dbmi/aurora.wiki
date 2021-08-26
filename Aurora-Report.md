@@ -476,8 +476,13 @@ In summary:
 2. Later, we added RSeq_FreezeSet_123, which included samples from column L from Detailed.
 3. Susana, added 6 more samples making the total count to 129 samples (RSeq_FreezeSet_129)
 
-## 9.3 Methylation Freeze-set
+## 9.3. Methylation Freeze-set
 Initially we had 150 samples, but later 2 more samples were added making the count to 152.
+
+## 9.4. Notes
+It should be noted that AFUG-TTP1 and AER6-TTM4 samples were removed from Freeze-set as per Adrian's email
+
+The above sample count reflects this change.
 
 # 10. Sample Mislabeling
 
