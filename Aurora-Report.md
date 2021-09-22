@@ -19,6 +19,7 @@ Softlinks of all the files were used to organize by patient. They can be found i
 /pghbio/aurora/data/ByPatient
 ```
 
+
 ## 1.1. Data Changes
 
 Email from Anthony Bryan (09/09/20): 
@@ -37,6 +38,14 @@ Two samples: AFUG-TTP1 and AER6-TTM4 were removed from PSC and from further anal
 
 # 2. DNA-Seq
 
+Some information about the DNA-Seq data provided by Ben in an email `Friday, September 17, 2021 1:09 PM`:
+
+> 2x150bp sequencing for both WES and WGS.
+>  
+> If we’re talking ALL samples then average WES is 209X with a 0-583X range and average WGS is 8.5X with a 0-33X range.
+>  
+> If we go with the sample we decided had passing QC metrics, then average WES is 228X with a 60-583X range and average WGS is 8.8X with a 2.5-33X range.
+ 
 ## 2.1. Location
 The DNA-Seq files can be found in:
 ```
