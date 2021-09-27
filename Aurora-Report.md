@@ -114,6 +114,16 @@ WES and WGS files were filtered to keep only variants which were labeled as PASS
 
 The files were combined into one single MAF file and shared.
 
+Date: 09-27-21
+
+Ben had given 139 VCFs (2 samples were removed - AFUG-TTP1 and AER6-TTM4, so total now is 137) as part of the freeze set. For this new annotation, we had to run on Bridges2 and the following commands were used to get the references.
+
+```
+$ module load anaconda
+$ condo activate aurora
+$ vep_install -a cf -s homo_sapiens -y GRCh38 -c /ocean/projects/bio140004p/shared/References/VEP --CONVERT  
+```
+
 ### 2.3.2 CRAVAT
 CRAVAT (https://run.opencravat.org/submit/nocache/index.html) takes input in the VCF format or it's own tab separated format. We used MAF files to obtain input format required for CRAVAT, as VCF files were creating issues.
 
