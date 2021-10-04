@@ -124,6 +124,32 @@ $ condo activate aurora
 $ vep_install -a cf -s homo_sapiens -y GRCh38 -c /ocean/projects/bio140004p/shared/References/VEP --CONVERT  
 ```
 
+Date: 10-04-2021
+
+There has been issue running current vcf2maf.pl command to convert vcf files to MAF files of newly submitted samples. Following are the issues reported
+```
++ vcf2maf.pl --input-vcf /jet/home/sethir/myocean/Aurora/out/DNA-Seq/WES/VCFs/139_FreezeSet_WES/Somatic/A738_A03.MT2.filtered.soma
+tic.vcf --output-maf /jet/home/sethir/myocean/Aurora/out/WES/MAFs/139_FreezeSet_WES/A738_A03.MT2.maf --tumor-id A738_A03 --normal-
+id A738_H02 --species homo_sapiens --ncbi-build GRCh38 --cache-version 104 --ref-fasta /ocean/projects/bio140004p/shared/Reference
+s/Homo_sapiens/Broad/resources-broad-hg38-v0-Homo_sapiens_assembly38.fasta --vep-forks 14 --vep-path /jet/home/sethir/myocean/Auro
+ra/tools/ensembl-vep --vep-data /ocean/projects/bio140004p/shared/References/VEP_104
+Can't exec "/bin/sh": Argument list too long at /opt/packages/vcf2maf/1.6.21/vcf2maf.pl line 396.
+Use of uninitialized value in concatenation (.) or string at /opt/packages/vcf2maf/1.6.21/vcf2maf.pl line 396.
+Can't exec "/bin/sh": Argument list too long at /opt/packages/vcf2maf/1.6.21/vcf2maf.pl line 396.
+Use of uninitialized value in concatenation (.) or string at /opt/packages/vcf2maf/1.6.21/vcf2maf.pl line 396.
+**ERROR: You're either using an outdated samtools, or --ref-fasta is not the same genome build as your --input-vcf. at /opt/packages/vcf2maf/1.6.21/vcf2maf.pl line 410.**
+
+WARNING: Couldn't retrieve bps around chr1:1302884 from reference FASTA: /ocean/projects/bio140004p/shared/References/Homo_sapiens/Broad/resources-broad-hg38-v0-Homo_sapiens_assembly38.fasta
+WARNING: Couldn't retrieve bps around chr1:1331220 from reference FASTA: /ocean/projects/bio140004p/shared/References/Homo_sapiens/Broad/resources-broad-hg38-v0-Homo_sapiens_assembly38.fasta
+WARNING: Couldn't retrieve bps around chr1:3890617 from reference FASTA: /ocean/projects/bio140004p/shared/References/Homo_sapiens/Broad/resources-broad-hg38-v0-Homo_sapiens_assembly38.fasta
+WARNING: Couldn't retrieve bps around chr1:7803573 from reference FASTA: /ocean/projects/bio140004p/shared/References/Homo_sapiens/Broad/resources-broad-hg38-v0-Homo_sapiens_assembly38.fasta
+WARNING: Couldn't retrieve bps around chr1:13344987 from reference FASTA: /ocean/projects/bio140004p/shared/References/Homo_sapiens/Broad/resources-broad-hg38-v0-Homo_sapiens_assembly38.fasta
+WARNING: Couldn't retrieve bps around chr1:15718338 from reference FASTA: /ocean/projects/bio140004p/shared/References/Homo_sapiens/Broad/resources-broad-hg38-v0-Homo_sapiens_assembly38.fasta
+WARNING: Couldn't retrieve bps around chr1:16581899 from reference FASTA: /ocean/projects/bio140004p/shared/References/Homo_sapiens/Broad/resources-broad-hg38-v0-Homo_sapiens_assembly38.fasta
+```
+This happened when running vcf2maf.pl with VEP of current Ensembl version i.e. 104. Currently rebuilding an older version of v95 which was successful with previous set of somatic vcf files which were generated using mutect2 (MT2). These input vcf files for test are located in
+`aurora/data/aurora/DNA-Seq/WES/VCFs` 
+
 ### 2.3.2 CRAVAT
 CRAVAT (https://run.opencravat.org/submit/nocache/index.html) takes input in the VCF format or it's own tab separated format. We used MAF files to obtain input format required for CRAVAT, as VCF files were creating issues.
 
