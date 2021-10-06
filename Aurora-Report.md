@@ -3,7 +3,10 @@ The data transferred can be found in pghbio under the folder:
 ```
 /pghbio/aurora/data/aurora
 ```
-
+New updated location on ocean
+```
+/ocean/datasets/aurora/data/aurora
+```
 Under this folder you can see the following sub-folders.
  
 1. DNA-Seq
