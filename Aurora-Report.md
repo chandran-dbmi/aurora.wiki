@@ -156,6 +156,16 @@ The summary of files can be seen below
 | Ann VCFs     | 211     | 
 | Cellularity & Clonality     | 47     | 
 
+Note (Rahil): I'm getting # Cellularity samples by searching 
+```
+Clonality_Results]$ pwd
+/ocean/datasets/aurora/data/aurora/DNA-Seq/Clonality_Results
+
+Clonality_Results]$ ls */*_cellularity.csv | wc -l
+46
+
+```
+
 **For WGS, we have the following files:**
 1. Fastq
 2. BAMs
