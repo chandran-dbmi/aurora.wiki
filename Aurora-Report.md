@@ -68,6 +68,73 @@ achakka: DNA-Seq$ tree -d -L 2
     ├── CNVs
     └── VCFs
 ```
+This has been changed to
+```
+DNA-Seq]$ pwd
+/ocean/datasets/aurora/data/aurora/DNA-Seq
+DNA-Seq]$ tree -d -L 2
+.
+├── 109_vcfs
+├── Clonality_Results
+│   ├── ADCB
+│   ├── AE5G
+│   ├── AE5H
+│   ├── AE6X
+│   ├── AE6Y
+│   ├── AEPZ
+│   ├── AER2
+│   ├── AER4
+│   ├── AER5
+│   ├── AER6
+│   ├── AER7
+│   ├── AER8
+│   ├── AERW
+│   ├── AERX
+│   ├── AERY
+│   ├── AF94
+│   ├── AF95
+│   ├── AF98
+│   ├── AF99
+│   ├── AF9A
+│   ├── AFE4
+│   ├── AFE5
+│   ├── AFE6
+│   ├── AFE7
+│   ├── AFE9
+│   ├── AFEA
+│   ├── AFEC
+│   ├── AFKB
+│   ├── AFKD
+│   ├── AFKF
+│   ├── AFR2
+│   ├── AFR3
+│   ├── AFR4
+│   ├── AFR5
+│   ├── AFSL
+│   ├── AFSO
+│   ├── AFUG
+│   ├── AFUI
+│   ├── AFUL
+│   ├── AFUM
+│   ├── AFUN
+│   ├── AFUP
+│   ├── AG0J
+│   ├── AG0M
+│   ├── AG0N
+│   └── AG12
+├── Metadata
+├── WES
+│   ├── Annotation
+│   ├── BAMs
+│   ├── Freeze_set_VCFs
+│   └── VCFs
+└── WGS
+    ├── Annotation
+    ├── BAMs
+    ├── CNVs
+    └── VCFs
+
+```
 ## 2.2. Files summary
 The DNA-Seq data includes data for WES and WGS samples.
 
