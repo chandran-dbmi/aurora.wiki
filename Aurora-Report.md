@@ -358,6 +358,20 @@ A table summarizing the number of files can be seen below:
 | VCFs     | 252     | 
 | MAFs     | 2     | 
 
+Update (Rahil) on the table above
+| File_type             | No. of files |
+|-----------------------|--------------|
+| Fastq R1              | 254          |
+| Fastq R2              | 254          |
+| BAMs                  | 254          |
+| BAIs                  | 254          |
+| Quant Raw             | 254          |
+| Quant Gene level      | 254          |
+| Quant Gene normalized | 254          |
+| Level4 (SABCS)        | 3            |
+| VCFs                  | 255          |
+| MAFs                  | 2            |
+
 
 ## 3.3. Notes
 1. Initially we received 237 fastqs, BAMs, BAIs and Quants (raw, gene and gene_normalized)
