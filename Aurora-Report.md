@@ -321,6 +321,21 @@ achakka: RNA-Seq$ tree -d -L 2
     ├── Quants
     └── VCFs
 ```
+Edit (Rahil)
+Update: Tree Structure is the same, but path to main directory is different. 
+```
+RNA-Seq]$ pwd
+/ocean/datasets/aurora/data/aurora/RNA-Seq
+RNA-Seq]$ tree -d -L 2
+.
+└── Aurora
+    ├── BAMs
+    ├── Fastq
+    ├── MAFs
+    ├── Quants
+    ├── SABCS_Level4
+    └── VCFs
+```
 
 ## 3.2. Files summary
 
