@@ -35,6 +35,7 @@ Email from Anthony Bryan (09/09/20):
 |AUR-AER5-NT1-A-2-1-R-A742-41| AUR-AER5-TTP2-B-2-1-R-A742-41| 175152357|
 |AUR-AER5-NT1-A-2-1-D-A738-43| AUR-AER5-TTP2-B-2-1-D-A738-43 |175156004|
 
+Changes were made in both XML and RedCap (clinical sheet from excel file)
 ## 1.2. Samples removed
 
 Two samples: AFUG-TTP1 and AER6-TTM4 were removed from PSC and from further analysis because of QC issues. Adrian's [email](https://github.com/chandran-dbmi/aurora/wiki/Aurora-Report#dr-adrian-lees-email-july-2-2020) describing the issue.
