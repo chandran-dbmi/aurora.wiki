@@ -151,17 +151,7 @@ The summary of files can be seen below
 | NonFFPE_Filt SnpEffVCFs     | 211     |
 | FFPE_Filt_FreezeSet  VCFs   | 139     | 
 | FFPE_Filt_FreezeSet SnpEffVCFs     | 139     | 
-| Cellularity & Clonality     | 47     | 
-
-Note (Rahil): I'm getting # Cellularity samples by searching 
-```
-Clonality_Results]$ pwd
-/ocean/datasets/aurora/data/aurora/DNA-Seq/Clonality_Results
-
-Clonality_Results]$ ls */*_cellularity.csv | wc -l
-46
-
-```
+| Cellularity & Clonality     | 46     | 
 
 **For WGS, we have the following files:**
 1. Fastq
