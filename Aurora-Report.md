@@ -146,8 +146,11 @@ The summary of files can be seen below
 | -------- | -------- | 
 | BAMs     | 209     | 
 | BAIs     | 209     | 
-| VCFs     | 210     | 
-| Ann VCFs     | 211     | 
+| 109 VCFs     | 109     | 
+| NonFFPE_Filt VCFs     | 210     | 
+| NonFFPE_Filt SnpEffVCFs     | 211     |
+| FFPE_Filt_FreezeSet  VCFs   | 139     | 
+| FFPE_Filt_FreezeSet SnpEffVCFs     | 139     | 
 | Cellularity & Clonality     | 47     | 
 
 Note (Rahil): I'm getting # Cellularity samples by searching 
