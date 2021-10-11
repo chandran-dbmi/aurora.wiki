@@ -16,7 +16,7 @@ Under this folder you can see the following sub-folders.
 Softlinks of all the files were used to organize by patient. They can be found in:
 
 ```
-/pghbio/aurora/data/ByPatient
+/ocean/datasets/aurora/data/ByPatient
 ```
 
 
