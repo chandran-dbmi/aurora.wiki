@@ -59,6 +59,31 @@ DNA-Seq]$ pwd
 DNA-Seq]$ tree -d -L 2
 (base) [achakka@bridges2-login012 DNA-Seq]$ tree -d -L 2
 .
+├── Metadata
+├── WES
+│   ├── BAMs
+│   ├── Clonality_Results
+│   └── Variants
+└── WGS
+    ├── Annotation
+    ├── BAMs
+    ├── CNVs
+    └── VCFs
+
+10 directories
+```
+## 2.2. Files summary
+The DNA-Seq data includes data for WES and WGS samples.
+
+**For WES, we have the following files:**
+
+1. BAMs
+2. VCFs
+3. Cellularity and Clonality
+
+```
+.
+├── BAMs
 ├── Clonality_Results
 │   ├── ADCB
 │   ├── AE5G
@@ -106,28 +131,17 @@ DNA-Seq]$ tree -d -L 2
 │   ├── AG0M
 │   ├── AG0N
 │   └── AG12
-├── Metadata
-├── WES
-│   ├── BAMs
-│   └── Variants
-└── WGS
-    ├── Annotation
-    ├── BAMs
-    ├── CNVs
-    └── VCFs
+└── Variants
+    ├── 109_vcfs
+    ├── FFPE_Filt_FreezeSet
+    │   ├── SNPEff_Ann
+    │   └── VCFs
+    └── NonFFPE_Filt
+        ├── SNPEff_Ann
+        └── VCFs
 
 56 directories
 ```
-## 2.2. Files summary
-The DNA-Seq data includes data for WES and WGS samples.
-
-**For WES, we have the following files:**
-1. Fastq
-2. BAMs
-3. VCFs
-4. Annotation VCFs
-5. Cellularity and Clonality
-
 
 The summary of files can be seen below
 
