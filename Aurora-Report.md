@@ -1,9 +1,6 @@
 # 1. Data  
-The data transferred can be found in pghbio under the folder:
-```
-/pghbio/aurora/data/aurora
-```
-Edit Rahil: New updated location on ocean
+The data transferred can be found in bridges-2 under the folder:
+
 ```
 /ocean/datasets/aurora/data/aurora
 ```
