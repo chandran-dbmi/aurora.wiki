@@ -52,30 +52,13 @@ Some information about the DNA-Seq data provided by Ben in an email `Friday, Sep
  
 ## 2.1. Location
 The DNA-Seq files can be found in:
-```
-achakka: DNA-Seq$ pwd
-/pghbio/aurora/data/aurora/DNA-Seq
-achakka: DNA-Seq$ tree -d -L 2
-.
-├── Metadata
-├── WES
-│   ├── Annotation
-│   ├── BAMs
-│   ├── clonality_cellularity
-│   └── VCFs
-└── WGS
-    ├── Annotation
-    ├── BAMs
-    ├── CNVs
-    └── VCFs
-```
-This has been changed to
+
 ```
 DNA-Seq]$ pwd
 /ocean/datasets/aurora/data/aurora/DNA-Seq
 DNA-Seq]$ tree -d -L 2
+(base) [achakka@bridges2-login012 DNA-Seq]$ tree -d -L 2
 .
-├── 109_vcfs
 ├── Clonality_Results
 │   ├── ADCB
 │   ├── AE5G
@@ -125,16 +108,15 @@ DNA-Seq]$ tree -d -L 2
 │   └── AG12
 ├── Metadata
 ├── WES
-│   ├── Annotation
 │   ├── BAMs
-│   ├── Freeze_set_VCFs
-│   └── VCFs
+│   └── Variants
 └── WGS
     ├── Annotation
     ├── BAMs
     ├── CNVs
     └── VCFs
 
+56 directories
 ```
 ## 2.2. Files summary
 The DNA-Seq data includes data for WES and WGS samples.
