@@ -39,6 +39,8 @@ Two samples: AFUG-TTP1 and AER6-TTM4 were removed from PSC and from further anal
 
 # 2. DNA-Seq
 
+## Metadata
+
 Some information about the DNA-Seq data provided by Ben in an email `Friday, September 17, 2021 1:09 PM`:
 
 > 2x150bp sequencing for both WES and WGS.
@@ -47,6 +49,27 @@ Some information about the DNA-Seq data provided by Ben in an email `Friday, Sep
 >  
 > If we go with the sample we decided had passing QC metrics, then average WES is 228X with a 60-583X range and average WGS is 8.8X with a 2.5-33X range.
  
+## Sample mislables, deletions etc.
+
+1. Sample AUR-AER5-NT1-A-2-1-D-A738-43 was relabeled to AUR-AER5-TTP2-B-2-1-D-A738-43. This is cause of concern because, the somatic variant files for this entire patient needs to be removed. We need to put in a request to remove the below files:
+```
+(base) [achakka@bridges2-login012 VCFs]$ pwd
+/ocean/datasets/aurora/data/aurora/DNA-Seq/WES/Variants/NonFFPE_Filt/VCFs
+(base) [achakka@bridges2-login012 VCFs]$ ls *AER5*
+WES_A738_C04_AUR-AER5-NT1.HC.vcf.gz      WES_A738_D04_AUR-AER5-TTM2.MT2.vcf.gz.tbi  WES_A738_F04_AUR-AER5-TTM5.MT2.vcf.gz      WES_A738_G04_AUR-AER5-TTP2.MT2.vcf.gz.tbi
+WES_A738_C04_AUR-AER5-NT1.HC.vcf.gz.tbi  WES_A738_E04_AUR-AER5-TTM4.MT2.vcf.gz      WES_A738_F04_AUR-AER5-TTM5.MT2.vcf.gz.tbi  WES_A738_H04_AUR-AER5-TTP3.MT2.vcf.gz
+WES_A738_D04_AUR-AER5-TTM2.MT2.vcf.gz    WES_A738_E04_AUR-AER5-TTM4.MT2.vcf.gz.tbi  WES_A738_G04_AUR-AER5-TTP2.MT2.vcf.gz      WES_A738_H04_AUR-AER5-TTP3.MT2.vcf.gz.tbi
+
+(base) [achakka@bridges2-login012 SNPEff_Ann]$ pwd
+/ocean/datasets/aurora/data/aurora/DNA-Seq/WES/Variants/NonFFPE_Filt/SNPEff_Ann
+(base) [achakka@bridges2-login012 SNPEff_Ann]$ ls *AER5*
+WES_A738_C04_AUR-AER5-NT1.HC.ann.vcf.gz      WES_A738_D04_AUR-AER5-TTM2.MT2.ann.vcf.gz.tbi  WES_A738_F04_AUR-AER5-TTM5.MT2.ann.vcf.gz      WES_A738_G04_AUR-AER5-TTP2.MT2.ann.vcf.gz.tbi
+WES_A738_C04_AUR-AER5-NT1.HC.ann.vcf.gz.tbi  WES_A738_E04_AUR-AER5-TTM4.MT2.ann.vcf.gz      WES_A738_F04_AUR-AER5-TTM5.MT2.ann.vcf.gz.tbi  WES_A738_H04_AUR-AER5-TTP3.MT2.ann.vcf.gz
+WES_A738_D04_AUR-AER5-TTM2.MT2.ann.vcf.gz    WES_A738_E04_AUR-AER5-TTM4.MT2.ann.vcf.gz.tbi  WES_A738_G04_AUR-AER5-TTP2.MT2.ann.vcf.gz      WES_A738_H04_AUR-AER5-TTP3.MT2.ann.vcf.gz.tbi
+``` 
+
+We confirmed this from Ben in a zoom call, which was attended by Uma, Rahil and Anish.
+
 ## 2.1. Location
 The DNA-Seq files can be found in:
 
