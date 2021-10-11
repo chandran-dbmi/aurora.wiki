@@ -73,8 +73,7 @@ We confirmed this from Ben in a zoom call, which was attended by Uma, Rahil and 
 2. We received 139 FFPE filtered VCF files from Ben again in the first week of Oct, 2021. We noticed he had sent us two extra samples by mistake. These samples (AER6-TTM4-A-1-1-D and AFUG-TTP1-A-1-0-D) were removed for quality reasons and are no longer part of aurora.
 Since, the normal sample for patient AER5 was removed previously, Ben used AUR-AER5-TTM2-A-1-1-D-A738-43 (A738_D04) as normal. Ben had also sent a somatic VCF for this sample. Since, this sample was used as normal, it was removed from the freeze-set as well. So, in the end we have only 136 VCF files for freeze set. 
 
-So, the following files need to removed from PSC as well:
-A738_F05 and A739_G08
+So, the following files need to removed from PSC for quality reasons:
 ```
 (base) [achakka@bridges2-login012 VCFs]$ pwd
 /ocean/datasets/aurora/data/aurora/DNA-Seq/WES/Variants/FFPE_Filt_FreezeSet/VCFs
@@ -92,6 +91,17 @@ A738_F05.MT2.ann.filtered.vcf.gz  A738_F05.MT2.ann.filtered.vcf.gz.tbi
 (base) [achakka@bridges2-login012 SNPEff_Ann]$ ls A739_G08*
 A739_G08.MT2.ann.filtered.vcf.gz  A739_G08.MT2.ann.filtered.vcf.gz.tbi
 
+```
+
+The following samples needs to be removed because, this tumor sample is used as normal right in patient AER5.
+```
+(base) [achakka@bridges2-login012 SNPEff_Ann]$ pwd
+/ocean/datasets/aurora/data/aurora/DNA-Seq/WES/Variants/FFPE_Filt_FreezeSet/SNPEff_Ann
+(base) [achakka@bridges2-login012 SNPEff_Ann]$ ls A738_D04*
+A738_D04.MT2.ann.filtered.vcf.gz  A738_D04.MT2.ann.filtered.vcf.gz.tbi
+(base) [achakka@bridges2-login012 SNPEff_Ann]$ cd ../VCFs/
+(base) [achakka@bridges2-login012 VCFs]$ ls A738_D04*
+A738_D04.MT2.filtered.vcf.gz  A738_D04.MT2.filtered.vcf.gz.tbi
 ```
 ## 2.1. Location
 The DNA-Seq files can be found in:
