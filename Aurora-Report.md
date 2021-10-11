@@ -93,7 +93,7 @@ A739_G08.MT2.ann.filtered.vcf.gz  A739_G08.MT2.ann.filtered.vcf.gz.tbi
 
 ```
 
-The following samples needs to be removed because, this tumor sample is used as normal right in patient AER5.
+The following samples needs to be removed because, this tumor sample is used as normal in patient AER5.
 ```
 (base) [achakka@bridges2-login012 SNPEff_Ann]$ pwd
 /ocean/datasets/aurora/data/aurora/DNA-Seq/WES/Variants/FFPE_Filt_FreezeSet/SNPEff_Ann
