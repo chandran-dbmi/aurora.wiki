@@ -249,6 +249,7 @@ $ vep_install -a cf -s homo_sapiens -y GRCh38 -c /ocean/projects/bio140004p/shar
 ```
 
 **Issues with vcf2maf**
+
 Date: 10-04-2021
 
 There has been issue running current vcf2maf.pl command to convert vcf files to MAF files of newly submitted samples. Following are the issues reported
@@ -278,7 +279,8 @@ This happened when running vcf2maf.pl with VEP of current Ensembl version i.e. 1
 We tried re-running the entire set with v95 and we still had warnings. After zoom call with Ben, we decided to ignore the warnings, as even with the warnings, the variants are still being reported in MAF file.
 
 **Mutect2 PASS Issues**
-We attempted to use the same filter strategy as we used previously, where we looked for filter column with the label PASS. We tried to confirm this with Ben, to ensure that we were employing the right way of filtering. Ben mentioned that it's probably best to use the entire word "PASS" for filtering. Then, when we looked at the actual VCF file, we noticed there was additional filter called "MT_PASS", which meant, the variants pass the filtering parameters for Mutect2, but they fail the FFPE filters. We were including these variants in the our analysis. We changed our filtering parameters to exclude such variants, only look for the word "PASS", which means the variants pass both the filters set by Mutect2 and FFPE.
+
+We attempted to use the same filter strategy as we used previously, where we looked for filter column with the label PASS. We tried to confirm this with Ben, to ensure that we were employing the right way of filtering. Ben mentioned that it's probably best to use the entire word "PASS" for filtering. Then, when we looked at the actual VCF file, we noticed that there was an additional filter called as "MT_PASS", which means, the variants pass the filtering parameters for Mutect2, but they fail the FFPE filters. We were including these variants in our analysis. We changed our filtering parameters to exclude such variants and only look for the word "PASS", which means thes variants pass both the filters set by Mutect2 and FFPE.
 
 ### 2.3.2. maftools
 The maftools was used to generate oncoplots and co-oncoplots.
