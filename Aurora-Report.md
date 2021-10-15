@@ -280,7 +280,7 @@ We tried re-running the entire set with v95 and we still had warnings. After zoo
 
 **Mutect2 PASS Issues**
 
-We attempted to use the same filter strategy as we used previously, where we looked for filter column with the label PASS. We tried to confirm this with Ben, to ensure that we were employing the right way of filtering. Ben mentioned that it's probably best to use the entire word "PASS" for filtering. Then, when we looked at the actual VCF file, we noticed that there was an additional filter called as "MT_PASS", which means, the variants pass the filtering parameters for Mutect2, but they fail the FFPE filters. We were including these variants in our analysis. We changed our filtering parameters to exclude such variants and only look for the word "PASS", which means thes variants pass both the filters set by Mutect2 and FFPE.
+We attempted to use the same filter strategy as we used previously, where we looked for filter column with the label PASS. We tried to confirm this with Ben, to ensure that we were employing the right way of filtering. Ben mentioned that it's probably best to use the entire word "PASS" for filtering. Then, when we looked at the actual VCF file, we noticed that there was an additional filter called as "MT2_PASS", which means, the variants pass the filtering parameters for Mutect2, but they fail the FFPE filters. We were including these variants in our analysis. We changed our filtering parameters to exclude such variants and only look for the word "PASS", which means thes variants pass both the filters set by Mutect2 and FFPE.
 
 ### 2.3.2. maftools
 The maftools was used to generate oncoplots and co-oncoplots.
