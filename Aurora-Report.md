@@ -240,7 +240,7 @@ The files were combined into one single MAF file and shared.
 #### 2.3.1.1. 136 freeze set samples
 **Data**
 
-We received new set of variant files from Ben, which had some additional filtering on FFPE samples. Ben had given 139 VCF raw and SNPEff annotation files. Raw files are used for Vcf2maf annotations. 3 samples were removed - A738_F05, A739_G08 and A738_D04, so total now is 136) as part of the freeze set. For this new annotation, we had to run on Bridges2 and the following commands were used to get the references.
+We received new set of variant files from Ben, which had some additional filtering on FFPE samples. Ben had given 139 VCF raw and SNPEff annotation files. Raw files are used for Vcf2maf annotations. 3 samples need to be removed (by PSC Admin) - A738_F05, A739_G08 and A738_D04, so total now is 136) as part of the freeze set. For this new annotation, we had to run on Bridges2 and the following commands were used to get the references.
 
 ```
 $ module load anaconda
