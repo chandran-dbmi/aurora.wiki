@@ -68,7 +68,8 @@ WES_A738_C04_AUR-AER5-NT1.HC.ann.vcf.gz.tbi  WES_A738_E04_AUR-AER5-TTM4.MT2.ann.
 WES_A738_D04_AUR-AER5-TTM2.MT2.ann.vcf.gz    WES_A738_E04_AUR-AER5-TTM4.MT2.ann.vcf.gz.tbi  WES_A738_G04_AUR-AER5-TTP2.MT2.ann.vcf.gz      WES_A738_H04_AUR-AER5-TTP3.MT2.ann.vcf.gz.tbi
 ``` 
 
-We confirmed this from Ben in a zoom call, which was attended by Uma, Rahil and Anish.
+We confirmed this from Ben in a zoom call, which was attended by Uma, Rahil and Anish. 
+The above mentioned `AER5` VCF files from Raw VCF (NonFFPE) and SNPeff_Ann (NonFFPE) have been deleted by Luke from PSC. He included a README in place of these files.
 
 2. We received 139 FFPE filtered VCF files from Ben again in the first week of Oct, 2021. We noticed he had sent us two extra samples by mistake. These samples (AER6-TTM4-A-1-1-D and AFUG-TTP1-A-1-0-D) were removed for quality reasons and are no longer part of aurora.
 Since, the normal sample for patient AER5 was removed previously, Ben used AUR-AER5-TTM2-A-1-1-D-A738-43 (A738_D04) as normal. Ben had also sent a somatic VCF for this sample. Since, this sample was used as normal, it was removed from the freeze-set as well. So, in the end we have only 136 VCF files for freeze set. 
