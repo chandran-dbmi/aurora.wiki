@@ -104,6 +104,8 @@ A738_D04.MT2.ann.filtered.vcf.gz  A738_D04.MT2.ann.filtered.vcf.gz.tbi
 (base) [achakka@bridges2-login012 VCFs]$ ls A738_D04*
 A738_D04.MT2.filtered.vcf.gz  A738_D04.MT2.filtered.vcf.gz.tbi
 ```
+Update: The above mentioned files have been removed by Luke at PSC from FFPE_Filt_FreezeSet
+
 ## 2.1. Location
 The DNA-Seq files can be found in:
 
