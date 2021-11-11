@@ -298,9 +298,10 @@ We generated oncoplots for the top50 genes for all samples. We had a separate on
 Adrian wanted the sampled ordered by tissue type (metastatic samples first, followed by primary tumor). So, in both the oncoplots, we re-ordered the samples as per request.
 
 Oncoplot HackMD:
+https://hackmd.io/DPpgLy7HTYuzqgHPvHfaNw?both#MAF-File
 
 Oncoplot code:
-
+[Oncoplot R code](https://github.com/chandran-dbmi/aurora/blob/master/oncoplots_freezeset.R)
 
 #### 2.3.2.2. Co-oncoplots
 We also had a request to see differentially mutated genes with metastatic and primary tumor cohorts. To do this, we split our maf file into two files, with one file containing just the metastatic samples and the other containing only primary tumors. We read both these files separately using maftools package and compare them using `mafCompare` function in the tool. This function gives us a list of most differentially mutated genes between the two cohorts, ordered by their p-value.
