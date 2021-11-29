@@ -106,6 +106,30 @@ A738_D04.MT2.filtered.vcf.gz  A738_D04.MT2.filtered.vcf.gz.tbi
 ```
 Update: The above mentioned files have been removed by Luke at PSC from FFPE_Filt_FreezeSet
 
+## Deleting the above AER5 samples from WGS as well
+
+The reason for removal is because AER5 NT1 samples is TTP2 after reanalyzing, AER5 NT1 sample and where it is used as normal control should not be present in AURORA data. 
+
+```
+(base) [sethir@bridges2-login013 VCFs]$ pwd
+/ocean/datasets/aurora/data/aurora/DNA-Seq/WGS/VCFs
+(base) [sethir@bridges2-login013 VCFs]$ ls *AER5*
+WGS_A738_C04_AUR-AER5-NT1.HC.vcf.gz        WGS_A738_E04_AUR-AER5-TTM4.MT2.vcf.gz      WGS_A738_G04_AUR-AER5-TTP2.MT2.vcf.gz
+WGS_A738_C04_AUR-AER5-NT1.HC.vcf.gz.tbi    WGS_A738_E04_AUR-AER5-TTM4.MT2.vcf.gz.tbi  WGS_A738_G04_AUR-AER5-TTP2.MT2.vcf.gz.tbi
+WGS_A738_D04_AUR-AER5-TTM2.MT2.vcf.gz      WGS_A738_F04_AUR-AER5-TTM5.MT2.vcf.gz      WGS_A738_H04_AUR-AER5-TTP3.MT2.vcf.gz
+WGS_A738_D04_AUR-AER5-TTM2.MT2.vcf.gz.tbi  WGS_A738_F04_AUR-AER5-TTM5.MT2.vcf.gz.tbi  WGS_A738_H04_AUR-AER5-TTP3.MT2.vcf.gz.tbi
+
+(base) [sethir@bridges2-login013 Annotation]$ pwd
+/ocean/datasets/aurora/data/aurora/DNA-Seq/WGS/Annotation
+(base) [sethir@bridges2-login013 Annotation]$ ls *AER5*
+WGS_A738_C04_AUR-AER5-NT1.HC.ann.vcf.gz        WGS_A738_F04_AUR-AER5-TTM5.MT2.ann.vcf.gz
+WGS_A738_C04_AUR-AER5-NT1.HC.ann.vcf.gz.tbi    WGS_A738_F04_AUR-AER5-TTM5.MT2.ann.vcf.gz.tbi
+WGS_A738_D04_AUR-AER5-TTM2.MT2.ann.vcf.gz      WGS_A738_G04_AUR-AER5-TTP2.MT2.ann.vcf.gz
+WGS_A738_D04_AUR-AER5-TTM2.MT2.ann.vcf.gz.tbi  WGS_A738_G04_AUR-AER5-TTP2.MT2.ann.vcf.gz.tbi
+WGS_A738_E04_AUR-AER5-TTM4.MT2.ann.vcf.gz      WGS_A738_H04_AUR-AER5-TTP3.MT2.ann.vcf.gz
+WGS_A738_E04_AUR-AER5-TTM4.MT2.ann.vcf.gz.tbi  WGS_A738_H04_AUR-AER5-TTP3.MT2.ann.vcf.gz.tbi
+```
+
 ## 2.1. Location
 The DNA-Seq files can be found in:
 
