@@ -131,7 +131,7 @@ WGS_A738_E04_AUR-AER5-TTM4.MT2.ann.vcf.gz.tbi  WGS_A738_H04_AUR-AER5-TTP3.MT2.an
 ```
 ## Renaming & Removing BAMs
 
-All BAMs of `AER5 NT1` were renamed to `AER5 TTP2`, while `AER6-TTM4` and `AFUG-TTP1` were removed. The latter two were removed before those were extra files generated and had bad QC --> not part of dbGAP upload. Please see above [Sample mislabels and Deletions](#sample-mislables-deletions-etc). All these actions of file renaming and removal on Aurora Data at PSC was done by Luke.
+All BAMs of `AER5 NT1` were renamed to `AER5 TTP2`. These actions of file renaming on Aurora Data at PSC was done by Luke.
 
 ```
 (base) [sethir@bridges2-login013 BAMs]$ pwd
@@ -143,12 +143,45 @@ WES_A738_F05_AUR-AER6-TTM4.Recalibrated.bai.README  WES_A739_G08_AUR-AFUG-TTP1.R
 (base) [sethir@bridges2-login013 BAMs]$ ls *A738_C04*
 WES_A738_C04_AUR-AER5-NT1.Recalibrated.bai.README  WES_A738_C04_AUR-AER5-TTP2.Recalibrated.bai
 WES_A738_C04_AUR-AER5-NT1.Recalibrated.bam.README  WES_A738_C04_AUR-AER5-TTP2.Recalibrated.bam
+
+(base) [sethir@bridges2-login012 BAMs]$ pwd
+/jet/home/sethir/myocean/Aurora/aurora_data/aurora/DNA-Seq/WGS/BAMs
+(base) [sethir@bridges2-login012 BAMs]$ ls *.README
+WGS_A738_C04_AUR-AER5-NT1.Recalibrated.bai.README      WGS_A738_F05_AUR-AER6-TTM4.Recalibrated.bam.README
+WGS_A738_C04_AUR-AER5-NT1.Recalibrated.bam.bai.README  WGS_A739_G08_AUR-AFUG-TTP1.Recalibrated.bai.README
+WGS_A738_C04_AUR-AER5-NT1.Recalibrated.bam.README      WGS_A739_G08_AUR-AFUG-TTP1.Recalibrated.bam.README
+WGS_A738_F05_AUR-AER6-TTM4.Recalibrated.bai.README
+(base) [sethir@bridges2-login012 BAMs]$ ls *A738_C04*
+WGS_A738_C04_AUR-AER5-NT1.Recalibrated.bai.README      WGS_A738_C04_AUR-AER5-TTP2.Recalibrated.bai
+WGS_A738_C04_AUR-AER5-NT1.Recalibrated.bam.bai.README  WGS_A738_C04_AUR-AER5-TTP2.Recalibrated.bam
+WGS_A738_C04_AUR-AER5-NT1.Recalibrated.bam.README      WGS_A738_C04_AUR-AER5-TTP2.Recalibrated.bam.bai
+
 ```
 
+However, `AER6-TTM4` and `AFUG-TTP1` were not removed from BAMs. Ideally, these two samples are supposed to be removed as these were extra files generated and had bad QC --> not part of dbGAP upload. Please see above [Sample mislabels and Deletions](#sample-mislables-deletions-etc). Luke, instead created a README file for these two samples, but left the BAM files in the BAMs directories.
 
+```
+(base) [sethir@bridges2-login012 BAMs]$ pwd
+/jet/home/sethir/myocean/Aurora/aurora_data/aurora/DNA-Seq/WES/BAMs
+(base) [sethir@bridges2-login012 BAMs]$ ls *A738_F05*
+WES_A738_F05_AUR-AER6-TTM4.Recalibrated.bai         WES_A738_F05_AUR-AER6-TTM4.Recalibrated.bam
+WES_A738_F05_AUR-AER6-TTM4.Recalibrated.bai.README  WES_A738_F05_AUR-AER6-TTM4.Recalibrated.bam.README
+(base) [sethir@bridges2-login012 BAMs]$ ls *A739_G08*
+WES_A739_G08_AUR-AFUG-TTP1.Recalibrated.bai         WES_A739_G08_AUR-AFUG-TTP1.Recalibrated.bam
+WES_A739_G08_AUR-AFUG-TTP1.Recalibrated.bai.README  WES_A739_G08_AUR-AFUG-TTP1.Recalibrated.bam.README
 
+(base) [sethir@bridges2-login012 BAMs]$ pwd
+/jet/home/sethir/myocean/Aurora/aurora_data/aurora/DNA-Seq/WGS/BAMs
+(base) [sethir@bridges2-login012 BAMs]$ ls *A738_F05*
+WGS_A738_F05_AUR-AER6-TTM4.Recalibrated.bai         WGS_A738_F05_AUR-AER6-TTM4.Recalibrated.bam.bai
+WGS_A738_F05_AUR-AER6-TTM4.Recalibrated.bai.README  WGS_A738_F05_AUR-AER6-TTM4.Recalibrated.bam.README
+WGS_A738_F05_AUR-AER6-TTM4.Recalibrated.bam
+(base) [sethir@bridges2-login012 BAMs]$ ls *A739_G08*
+WGS_A739_G08_AUR-AFUG-TTP1.Recalibrated.bai         WGS_A739_G08_AUR-AFUG-TTP1.Recalibrated.bam.bai
+WGS_A739_G08_AUR-AFUG-TTP1.Recalibrated.bai.README  WGS_A739_G08_AUR-AFUG-TTP1.Recalibrated.bam.README
+WGS_A739_G08_AUR-AFUG-TTP1.Recalibrated.bam
 
-
+```
 
 ## 2.1. Location
 The DNA-Seq files can be found in:
