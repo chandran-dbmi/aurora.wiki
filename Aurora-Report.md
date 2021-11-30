@@ -158,7 +158,7 @@ WGS_A738_C04_AUR-AER5-NT1.Recalibrated.bam.README      WGS_A738_C04_AUR-AER5-TTP
 
 ```
 
-However, `AER6-TTM4` and `AFUG-TTP1` were not removed from BAMs. Ideally, these two samples are supposed to be removed as these were extra files generated and had bad QC --> not part of dbGAP upload. Please see above [Sample mislabels and Deletions](#sample-mislables-deletions-etc). Luke, instead created a README file for these two samples, but left the BAM files in the BAMs directories.
+However, `AER6-TTM4` and `AFUG-TTP1` were not removed from BAMs. Ideally, these two samples are supposed to be removed as these were extra files generated and had bad QC --> not part of dbGAP upload. Please see above [Sample mislabels and Deletions](#sample-mislables-deletions-etc). Instead, Luke created a README file for these two samples and left the BAM files in the BAMs directories.
 
 ```
 (base) [sethir@bridges2-login012 BAMs]$ pwd
