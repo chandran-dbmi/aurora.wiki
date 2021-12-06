@@ -386,6 +386,10 @@ We also had a request to see differentially mutated genes with metastatic and pr
 Co-oncoplots were generated separately for the top 50 genes and significant genes list.
 
 
+Paths to oncoplots and Co-oncoplots in Box are
+Aurora: Aurora/Oncoplots_134_samples
+Aurora DCC: Aurora DCC/Molecular data/Processed data/WGS and WES/PSC_download/WES/Variants/FFPE_Filt_FreezeSet/Oncoplots_134_samples
+
 ### 2.3.3 CRAVAT
 CRAVAT (https://run.opencravat.org/submit/nocache/index.html) takes input in the VCF format or it's own tab separated format. We used MAF files to obtain input format required for CRAVAT, as VCF files were creating issues.
 
