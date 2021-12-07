@@ -375,7 +375,7 @@ We generated oncoplots for the top50 genes for all samples. We had a separate on
 Adrian wanted the sampled ordered by tissue type (metastatic samples first, followed by primary tumor). So, in both the oncoplots, we re-ordered the samples as per request.
 
 Oncoplot HackMD:
-https://hackmd.io/DPpgLy7HTYuzqgHPvHfaNw?both#MAF-File
+https://hackmd.io/DPpgLy7HTYuzqgHPvHfaNw?view
 
 Oncoplot code:
 [Oncoplot R code](https://github.com/chandran-dbmi/aurora/blob/master/oncoplots_freezeset.R)
