@@ -677,8 +677,23 @@ achakka: Metadata$ tree
 
 ```
 # 7. cBio
-**On Hold**
 
+## Mutation
+cBio formatted MAF file of 134 freezeset DNASeq Barcode Alquot tumor samples uploaded to Box.
+It also contains the latest metadata file for cBio
+Path: Aurora/cBio/Files_for_cBio/Mutation
+Older files related to cBio mutation is in the *Archive* directory placed in the above mentioned path
+
+
+## CNV
+cBio formatted log2CNA file (originally generated Anish; placed in Archive directory) uploaded to Box.
+Following changes were made from the Anish's latest log2CNA file, which he last uploaded to Box on June 30, 2021.
+1. AER5-TTM2 sample changed to AER5-NT2
+2. All Normal samples removed, including AER5-NT2
+
+The new version of log2CNA file with above mentioned changes is *log2CNAv3.txt*
+
+ 
 ## 7.1. Issues
 1. We need discrete CN values. We have only been provided with log2 rations.
 2. MAF files are needed for variant calling. We have them in VCF format.
