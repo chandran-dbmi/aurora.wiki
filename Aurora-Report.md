@@ -861,4 +861,30 @@ All the best
 Adrian
 ###### tags: `Aurora`
 
-# 11. dbGAP Upload
+# 11. dbGaP Upload
+
+Susana Provided an Excel workbook called **Supplementary_Table_2** with 1st sheet (AURORA study) will be used as reference to collect tumor samples for 134 DNASeq WES (Mutation Study), 123 RNASeq Study, 133 DNA Methylation Study. For DNASeq WGS which was used for CNV need to be clarified by Uma. In the spreadsheet, Susana labelled the treatment samples to be considered for upload as **TRUE**. Other samples either contain **FALSE** or **DUPLICATE** values and need to be ignored for dbGAP upload. Rahil identified a mistake in Susana's 1st version of **Supplementary_Table_2** in DNASeq WES that sample with portion barcode `AUR-AFEC-TTP1-A-1-0` was identified as DUPLICATE while `AUR-AFEC-TTP2-A-1-1` was identified as TRUE. This was inconsistent with Figure1b workbook that Susana previously sent to be used for considering 134 samples in MAF file to generate Oncoplot and for cBIO upload, where `AUR-AFEC-TTP1-A-1-0` was considered and `AUR-AFEC-TTP2-A-1-1` removed. Susana then identifed the mistake and sent the latest Supplementary Table 2 workbook with the above mentioned correction.
+Her latest email:
+```
+Hi!
+ 
+My previous email was right and Figure 1b and Figure 1e are correct but there is a mistake in supplementary table 2.
+ 
+Both specimens come from the same tumor but AUR-AFEC-TTP2-A-1-1 (Second aliquot) it is the post-treatment sample collected 59 days later than AUR-AFEC-TTP1-A-1-1 specimen. So, AUR-AFEC-TTP2-A-1-1 should be the DUPLICATED sample in the DNAseq and DNAmethylation column. I fixed this in the supplementary table 2, PFA. 
+I will let know Chuck and I will change this at some point of the submission process.
+ 
+Thank you both for let me know and double checking on this!! Please let me know if you find any other discrepancies.
+ 
+Best,
+ 
+Susana
+``` 
+Susana's latest Supplementary Table 2 is uploaded to Box (Aurora/dbGaP) as **Supplementary_Table_2_01-11-22.xslx**
+
+## 11.1 DNASeq WES
+
+Tumor Samples: Susana's Supplementary Table 2 with Samples containing value in **AURORA study** sheet is considered. Spreadsheet with link to Tumor Samples in PSC aurora_data mentioned. 
+
+Normal Samples: Since tumor samples considered for dbGaP upload is in consistent with 134 sample MAF file used for Oncoplots and cBIO upload, the same MAF file lists **Matched Normals** sample names (coord ids) that were used for tumor samples. There were a total of 49 matched normals and spreadsheet containing links to files for **Matched Normals** in PSC aurora_data is also generated.
+
+Files collected for these samples: BAMs, VCFs. For MAFs we're still waiting for Katie to respond if combined MAF used for Oncoplots and cBIO will suffice or MAF for individual 134 samples need to be uploaded? Uma will ultimately let Rahil know about this.
