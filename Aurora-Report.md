@@ -922,3 +922,25 @@ paste dbgap_dnaseq_wes_matched_normals_ids.txt dbgap_dnaseq_wes_matched_normals_
 
 perl -ne 'use strict; use warnings; chomp $_; my @line = split(/\t/, $_); my ($bam, $bai); if($_ =~ /\<tab\>/){($bam) = ($line[6] =~ /(.*?)\<tab\>/); ($bai) = ($line[7] =~ /(.*?)\<tab\>/);} else{$bam = $line[6]; $bai = $line[7];} my $info = join("\t", @line[0..5]); print "$info\t$bam\t$bai\n";' dbgap_dnaseq_wes_matched_normalsv5.txt > dbgap_dnaseq_wes_matched_normalsv6.txt
 ```
+
+Email copy from Ben Kelly showing to use the latest dated BAM files for samples with multiple BAM files, both for tumor and matched normal samples. Dated: Tuesday, Jan 25, 2022 at 3:45 PM 
+
+```
+Ahhh, sorry. I just found the documentation and my initial assumptions about one of the two samples were wrong.  Here is my email back in Jan 2020 referencing what we did, and calling out both of the samples in question:
+ 
+I used the time stamp Aug2019 on the delivery because that is the date we re-processed the samples. We re-sequenced 5 samples (A738_B08, A738_C01, A739_E08, A739_F03, and A739_H07) and generated aligned BAMs for each of the samples. We also generated VCFs for 7 samples. A739_E08 was the only normal tissue sample that was re-sequenced. There were 2 tumor samples (A739_F08 and A739_G08) associated with the normal sample A739_E08 that we also updated VCFs for.
+A738_B08 (Tumor) – BAMs and VCFs
+A738_C01 (Tumor) – BAMs and VCFs
+A739_F03 (Tumor) – BAMs and VCFs
+A739_H07 (Tumor) – BAMs and VCFs
+A739_E08 (Normal) – BAMS and VCFs
+A739_F08 (Tumor) – VCFs
+A739_G08 (Tumor) – VCFs
+ 
+So I’m guessing the originals got removed for some of these updated samples at PSC, but not all, and that’s the source of the confusion.  We should use the more recently deposited BAMs and VCFs in both cases.
+ 
+Ben Kelly
+Bioinformatics Scientist Manager
+The Steve and Cindy Rasmussen Institute for Genomic Medicine
+Nationwide Children’s Hospital
+```
