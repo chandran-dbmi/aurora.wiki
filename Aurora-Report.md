@@ -888,3 +888,37 @@ Tumor Samples: Susana's Supplementary Table 2 with Samples containing value in *
 Normal Samples: Since tumor samples considered for dbGaP upload is in consistent with 134 sample MAF file used for Oncoplots and cBIO upload, the same MAF file lists **Matched Normals** sample names (coord ids) that were used for tumor samples. There were a total of 49 matched normals and spreadsheet containing links to files for **Matched Normals** in PSC aurora_data is also generated.
 
 Files collected for these samples: BAMs, VCFs. For MAFs we're still waiting for Katie to respond if combined MAF used for Oncoplots and cBIO will suffice or MAF for individual 134 samples need to be uploaded? Uma will ultimately let Rahil know about this.
+
+03/29/2022 Update:
+After the discussion in the last AURORA meeting on Thursday in Feb 2022, Adrian Lee suggested we only upload raw files in dbGaP. Plus Uma wanted the spreadsheet for dbGaP upload to contain all BCR ids, therefore following changes were made to DNASeq WES dbGaP upload since the last uploaded file:
+
+1. Freezeset and Matched Normals files: 
+Regarding samples with 2 BAM files with <tab> word separation, as per Ben Kelly, now contains only the latest bam file name (bam and bai)
+
+2. Matched Normals file only had Coord ID previously. Now it contains Patient and BCR Barcodes as well.
+ 
+Updated file names
+Freezeset: dbgap_dnaseq_wes_freezesetv4.txt
+Matched Normals: dbgap_dnaseq_wes_matched_normalsv6.txt
+ 
+Path to updated files on Box:
+https://pitt.app.box.com/folder/155224100008
+
+Email has been sent out to Katie (Hoadley, Katherine A.) with the above info
+
+Code for Freezeset modification (getting rid of tab and considering latest BAM file for upload)
+```
+perl -ne 'use strict; use warnings; chomp $_; my @line = split(/\t/, $_); my ($bam, $bai); if($_ =~ /\<tab\>/){($bam) = ($line[8] =~ /(.*?)\<tab\>/); ($bai) = ($line[9] =~ /(.*?)\<tab\>/);} else{$bam = $line[8]; $bai = $line[9];} my $info = join("\t", @line[0..7]); print "$info\t$bam\t$bai\n";' dbgap_dnaseq_wes_freezesetv3.txt > dbgap_dnaseq_wes_freezesetv4.txt
+```
+Code for Matched Normals modification (getting rid of tab and considering latest BAM file for upload + including Patient id and all BCR barcodes)
+```
+perl column_match_merge6.pl dbgap_dnaseq_wes_matched_normalsv3.txt dnaseq_ids_master_workbook_01-20-22v2.txt dbgap_dnaseq_wes_matched_normalsv4.txt 1 4
+
+cut -f 4- dbgap_dnaseq_wes_matched_normalsv4.txt > dbgap_dnaseq_wes_matched_normals_ids.txt
+
+cut -f 1-3 dbgap_dnaseq_wes_matched_normalsv4.txt > dbgap_dnaseq_wes_matched_normals_files.txt
+
+paste dbgap_dnaseq_wes_matched_normals_ids.txt dbgap_dnaseq_wes_matched_normals_files.txt > dbgap_dnaseq_wes_matched_normalsv5.txt 
+
+perl -ne 'use strict; use warnings; chomp $_; my @line = split(/\t/, $_); my ($bam, $bai); if($_ =~ /\<tab\>/){($bam) = ($line[6] =~ /(.*?)\<tab\>/); ($bai) = ($line[7] =~ /(.*?)\<tab\>/);} else{$bam = $line[6]; $bai = $line[7];} my $info = join("\t", @line[0..5]); print "$info\t$bam\t$bai\n";' dbgap_dnaseq_wes_matched_normalsv5.txt > dbgap_dnaseq_wes_matched_normalsv6.txt
+```
