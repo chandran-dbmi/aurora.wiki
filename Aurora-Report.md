@@ -1045,6 +1045,9 @@ Thank you,
 
 Toshi
 ```
+Please see Column J (Note) in `20220318_DNA_Methylation_rerun.xlsx` shared by Toshi with above email. The file is uploaded to Box
+https://pitt.app.box.com/file/938285776666
+
 And regarding inclusion of 7 high quality samples
 
 ```
