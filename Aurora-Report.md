@@ -1024,3 +1024,58 @@ echo -ne "$(head -n1 methylfreezeset_131_n_control.txt)\tLevel1_Red\tLevel1_Grn\
 while read line; do idat=$(echo "$line" | cut -f 6); grn=$(cut -f 7 master_spreadsheet_methyl_01-20-22.txt | grep ${idat}_Grn.idat); red=$(cut -f 7 master_spreadsheet_methyl_01-20-22.txt | grep ${idat}_Red.idat); echo -ne "$line\t$red\t$grn\n" >> dbgap_upload_methyl_03-24-22.txt; done < <(tail -n+2 methylfreezeset_131_n_control.txt)
 
 ```
+
+The reason to keeping info for keeping both aliquots for each of the 6 samples is becasue for generating Level 4 expression, datasets from 2 aliquots were merged.
+
+Please see the following emails from Toshi
+
+```
+Hi All,
+
+Please see attached the table we discussed last week.
+
+One other issue is that we generated two datasets for some low-quality FFPE samples and merged them probe-wise in the level4.1 data.
+We kept barcodes from the first run in that matrix.
+Please see the list of the relevant samples attached. Six samples highlighted in red have the same portion IDs but different aliquot IDs.
+
+I am not sure how that should be reflected in supplementary table 2. 
+We need to at least keep all level1, level2, and level3 data for these samples.
+
+Thank you,
+
+Toshi
+```
+And regarding inclusion of 7 high quality samples
+
+```
+i Katie,
+
+We only used the following 7 high-quality normal tissues for our analyses.
+They are also included in the level4.1 DNA methylation data matrix.
+
+AUR-AD9E-NT1-A-2-1-D-A585-37
+AUR-AD9G-NT1-A-1-1-D-A531-37
+AUR-AD9I-NT1-A-1-1-D-A531-37
+AUR-AE5G-NT1-A-1-1-D-A745-37
+AUR-AER8-NT1-A-1-1-D-A745-37
+AUR-AFE7-NT1-A-1-1-D-A746-37
+AUR-AFEC-NT1-A-1-1-D-A746-37
+
+I am not sure if we need to upload the rest of the normals we did not use.
+
+Thanks,
+
+Toshi
+```
+Email from Susana fixing the latest Supplementary Table 2 spreadsheet 
+
+```
+Hi Uma,
+
+Yes, I sent you the updated supplementary table 2 on Tuesday. 
+However, please find attached a slightly different version fixing a couple of things like column K (methylation number-131) and barcode misspelled that Katie mentioned below.  
+
+Best,
+
+Susana
+```
