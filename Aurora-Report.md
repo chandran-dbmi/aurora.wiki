@@ -978,3 +978,49 @@ cat barcodes_file_paths_123_RNASeqv7.txt barcodes_file_paths_controls.txt > barc
 cut -f 1-9 barcodes_file_paths_123_n_controls6_RNASeqv8.txt > barcodes_file_paths_123_n_controls6_RNASeqv9.txt
 
 ```
+## 11.4 Methylation
+
+1. Methylation freezeset sample info obtained from Susana's `Supplementary Table 2_03_24_22.xlsx`
+
+3. Patient and BCR barcode info for the above samples was obtained from master workbook `AuroraPatient_Clin_SampleFiles_Combined_01_20_22.xlsx`
+
+3. Portion Barcodes for 6 patients with 2 aliquot each are included with both aliquot info. Following were the portion barcodes
+
+AUR-AFEA-TTM6-A-1-0
+AUR-AF98-TTP1-A-1-0
+AUR-AERX-TTP1-A-1-0
+AUR-AFSO-TTM1-A-8-0
+AUR-AF94-TTP1-A-1-0
+AUR-ADCB-TTP1-A-13-0
+
+4. Only these controls are mentioned:  All VARI controls + 7 high quality controls mentioned by Toshi in his latest email
+
+7 high quality controls provided by Toshi
+
+AUR-AD9E-NT1-A-2-1-D-A585-37
+AUR-AD9G-NT1-A-1-1-D-A531-37
+AUR-AD9I-NT1-A-1-1-D-A531-37
+AUR-AE5G-NT1-A-1-1-D-A745-37
+AUR-AER8-NT1-A-1-1-D-A745-37
+AUR-AFE7-NT1-A-1-1-D-A746-37
+AUR-AFEC-NT1-A-1-1-D-A746-37
+
+Codes for generating current Methylation dbGaP spreadsheet
+```
+grep -F -f 7_high_quality_controls_Toshi.txt master_methyl_control.txt | uniq > reqd_methyl_control.txt
+
+grep "VARI" master_methyl_control.txt | uniq >> reqd_methyl_control.txt 
+
+head -n1 master_spreadsheet_methyl_01-20-22.txt | cut -f 1-6 > methyfreezeset_131v2.txt
+
+while read line; do port=$line; awk -v portion=$port -F"\t" '{OFS = "\t"}{if($4 == portion)print $0}' master_spreadsheet_methyl_01-20-22.txt | cut -f 1-6 >> methylfreezeset_131v2.txt; done < <(tail -n+2 methylfreezeset_131.txt | cut -f 4)
+
+uniq methylfreezeset_131v2.txt > methylfreezeset_131v3.txt
+
+paste methylfreezeset_131v3.txt reqd_methyl_control.txt > methylfreezeset_131_n_control.txt
+
+echo -ne "$(head -n1 methylfreezeset_131_n_control.txt)\tLevel1_Red\tLevel1_Grn\n" > dbgap_upload_methyl_03-24-22.txt
+
+while read line; do idat=$(echo "$line" | cut -f 6); grn=$(cut -f 7 master_spreadsheet_methyl_01-20-22.txt | grep ${idat}_Grn.idat); red=$(cut -f 7 master_spreadsheet_methyl_01-20-22.txt | grep ${idat}_Red.idat); echo -ne "$line\t$red\t$grn\n" >> dbgap_upload_methyl_03-24-22.txt; done < <(tail -n+2 methylfreezeset_131_n_control.txt)
+
+```
