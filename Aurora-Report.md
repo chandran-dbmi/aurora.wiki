@@ -944,3 +944,37 @@ Bioinformatics Scientist Manager
 The Steve and Cindy Rasmussen Institute for Genomic Medicine
 Nationwide Children’s Hospital
 ```
+## 11.3 RNASeq
+
+RNASeq file info for 123 freezeset samples were obtained from Susana's `Supplementary Table 2_03_24_22.xlsx`
+Patient and BCR barcode info for the above samples was obtained from master workbook `AuroraPatient_Clin_SampleFiles_Combined_01_20_22.xlsx`
+6 normals listed in Susana's `Supplementary Table 2_03_24_22.xlsx` in `Normal tissues study` sheet were included dbGaP upload spreadsheet. These are
+AUR-AFE5-NT1-A-1-1	AFE5	AURORA	FF	Normal tissue	Brain
+AUR-AFE9-NT1-A-1-1	AFE9	AURORA	FF	Normal tissue	Brain
+AUR-AFE6-NT1-A-1-1	AFE6	AURORA	FF	Normal tissue	Lung
+AUR-AFE4-NT1-A-1-1	AFE4	AURORA	FF	Normal tissue	Liver
+AUR-AE5G-NT1-A-1-1	AE5G	AURORA	FF	Normal tissue	Breast
+AUR-AFEC-NT1-A-1-1	AFEC	AURORA	FF	Normal tissue	Breast
+
+Patient and BCR Barcode info was obtained from master workbook `AuroraPatient_Clin_SampleFiles_Combined_01_20_22.xlsx`
+Coord id column for all samples was removed because master spreadsheet doesn’t have Coord ids so couldn’t fetch for above normal samples.
+File names for only FASTQs and BAMs are mentioned as only raw files need to be uploaded to dbGaP as was discussed in meeting.
+
+The Box path to updated RNASeq dbGaP spreadsheet (File name: barcodes_file_paths_123_n_controls6_RNASeqv9.txt)
+https://pitt.app.box.com/folder/155222733252
+
+Codes for generating dbGaP spreadsheet
+```
+grep -w -F -f bcr_portion_controls_Suppl_table2_03-24-22.txt master_workbook_RNASeq_noVCF_01-20-22.txt > control_barcodes_filenames.txt
+
+> barcodes_file_paths_controls.txt
+
+while read line; do fq1=$(echo "$line" | cut -f 6); fq2=$(echo "$line" | cut -f 7); bam=$(echo "$line" | cut -f 8); bai=$(echo "$line" | cut -f 9); quant=$(echo "$line" | cut -f 10); gene=$(echo "$line" | cut -f 11); gene_norm=$(echo "$line" | cut -f 12); ids=$(echo "$line" | cut -f 1-5); echo -ne "$ids\t$(cut -f 1 file_paths.txt)/$fq1\t$(cut -f 1 file_paths.txt)/$fq2\t$(cut -f 2 file_paths.txt)/$bam\t$(cut -f 2 file_paths.txt)/$bai\t$(cut -f 3 file_paths.txt)/$quant\t$(cut -f 4 file_paths.txt)/$gene\t$(cut -f 5 file_paths.txt)/$gene_norm\n" >> barcodes_file_paths_controls.txt; done < control_barcodes_filenames.txt
+
+cut -f 1-5,7- barcodes_n_coords_file_paths_123_RNASeqv6.txt > barcodes_file_paths_123_RNASeqv7.txt
+
+cat barcodes_file_paths_123_RNASeqv7.txt barcodes_file_paths_controls.txt > barcodes_file_paths_123_n_controls6_RNASeqv8.txt
+
+cut -f 1-9 barcodes_file_paths_123_n_controls6_RNASeqv8.txt > barcodes_file_paths_123_n_controls6_RNASeqv9.txt
+
+```
