@@ -944,6 +944,16 @@ Bioinformatics Scientist Manager
 The Steve and Cindy Rasmussen Institute for Genomic Medicine
 Nationwide Children’s Hospital
 ```
+## 11.2 DNASeq WGS
+
+Sample list was obtained from log2CNA file (with normals) submitted to cBIO portal
+```
+head -n1 /Users/ras143/Documents/Aurora/cBio/Files_for_cBio/CNV/Anish/with_normals/data_log2CNAv2.txt | cut -f 3- | datamash transpose > sample_list.txt
+```
+Using latest master spreadsheet for DNA containing patient id, sample identifier, all BCR barcodes, and coord ids, along with BAM filenames, such values for BCR aliquot barcodes in sample_list.txt was obtained. Output filename `master_spreadsheet_sample_list_DNASeq_01-20-22.txt`
+
+path to all bam files for DNASeq WGS is mentioned in file `path_to_bam.txt`. 
+ 
 ## 11.3 RNASeq
 
 RNASeq file info for 123 freezeset samples were obtained from Susana's `Supplementary Table 2_03_24_22.xlsx`
