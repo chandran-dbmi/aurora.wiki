@@ -678,11 +678,35 @@ achakka: Metadata$ tree
 ```
 # 7. cBio
 
+### Dated June 7th, 2022
+
+Mike was not able to produce Plots for RNASeq vs CNV on cBIO. This could be accounted for Mutation, RNASeq, and CNV have BCR Aliquot IDs in their input files and cBIO is not able to match IDs across different experiments. In order to resolve this, it was decided to replace BCR Aliquot IDs with BCR Portion ID, which is higher in the hierarchy of IDs for samples, assigned prior to the experiment in which the sample is used. In this way, cBIO will be able to recognize common samples among different experiments. Please see the hierarchy of sample IDs below
+
+<img width="1014" alt="Screen Shot 2022-06-07 at 1 53 38 PM" src="https://user-images.githubusercontent.com/32267950/172450256-a452f354-c591-46a3-8e19-04442153060f.png">
+
+
 ## Mutation
 cBio formatted MAF file of 134 freezeset DNASeq Barcode Alquot tumor samples uploaded to Box.
 It also contains the latest metadata file for cBio
 Path: Aurora/cBio/Files_for_cBio/Mutation
 Older files related to cBio mutation is in the *Archive* directory placed in the above mentioned path
+
+*June 7th, 2022*
+cBIO modification codes for replacing BCR Aliquot with Portion IDs codes
+
+```
+head -n1 ../134_freezeset_cbio_minimal_entrezv3.maf > 134_freezeset_cbio_minimal_entrezv4.maf
+
+tail -n+2 ../134_freezeset_cbio_minimal_entrezv3.maf | perl -ne 'use strict; use warnings; chomp $_; my @line = split(/\t/, $_); my ($port_id) = ($line[2] =~ /(.*?)-D-/); my $line = join("\t", (@line[0..1],$port_id,@line[3..$#line])); print "$line\n";' >> 134_freezeset_cbio_minimal_entrezv4.maf
+
+sed 's/134_freezeset_cbio_minimal_entrezv3.maf/134_freezeset_cbio_minimal_entrezv4.maf/' ../meta_mutation_file.txt > meta_mutation_filev4.txt
+
+```
+*Generate Case list*
+```
+cut -f 3 134_freezeset_cbio_minimal_entrezv4.maf | tail -n+2 | sort -u > sample_list.txt
+cat sample_list.txt | datamash transpose > case_list_mut.txt
+```
 
 
 ## CNV
@@ -693,7 +717,39 @@ Following changes were made from the Anish's latest log2CNA file, which he last 
 
 The new version of log2CNA file with above mentioned changes is *log2CNAv3.txt*
 
+### 137 Freezeset for WGS
+As per Susana's latest spreadsheet `Supplementary_Table_2_05-16-2022.xlsx`, which excludes `AUR-AER5-TTP2-B-2-1` as one of the freezeset samples, and being debated among Susana, Katie, and Ben whether to include it or not. As per Uma's instructions, I went ahead and removed its entry from the log2CNA file to be uploaded to cBIO so as to match with Susana's 137 freezeset.
+
+Removing columns for the following samples in log2CNA to reduce it from 142 tumor samples to 137 freezeset
+AUR-AER5-TTP2-B-2-1
+AUR-AFUL-TTM1-A-1-1 
+AUR-AFUL-TTP1-A-1-1 
+AUR-AFUO-TTM1-A-1-0  
+AUR-AFUO-TTP1-A-1-0 
+
+Steps followed to remove above sample enteries:
  
+Find the column numbers for these samples in log2CNA
+```
+head -n1 ../data_log2CNAv4.txt | perl -ne 'use strict; use warnings; chomp $_; my @line = split(/\t/, $_); my $col; for(my $i = 0; $i <= $#line; $i++){$col = $i + 1; if($line[$i] eq "AUR-AFUL-TTM1-A-1-1"){print "AUR-AFUL-TTM1-A-1-1\t$col\n";} elsif($line[$i] eq "AUR-AFUL-TTP1-A-1-1"){print "AUR-AFUL-TTP1-A-1-1\t$col\n";}elsif($line[$i] eq "AUR-AFUO-TTM1-A-1-0"){print "AUR-AFUO-TTM1-A-1-0\t$col\n";}elsif($line[$i] eq "AUR-AFUO-TTP1-A-1-0"){print "AUR-AFUO-TTP1-A-1-0\t$col\n";}elsif($line[$i] eq "AUR-AER5-TTP2-B-2-1"){print "AUR-AER5-TTP2-B-2-1\t$col\n";}}'
+AUR-AER5-TTP2-B-2-1	23
+AUR-AFUL-TTP1-A-1-1	82
+AUR-AFUO-TTM1-A-1-0	83
+AUR-AFUO-TTP1-A-1-0	91
+AUR-AFUL-TTM1-A-1-1	141
+```
+Removing them from current log2CNA
+````
+cut -f 1-22,24-81,84-90,92-140,142- ../data_log2CNAv4.txt > data_log2CNAv5.txt
+sed 's/data_log2CNAv4.txt/data_log2CNAv5.txt/' ../meta_CNA_log2v4.txt > meta_CNA_log2v5.txt
+```
+Removing them from seg file
+```
+head -n1 ../seg_file/brca_aurora_cr_igv_hg38_modv4_noM.seg > seg_file/brca_aurora_cr_igv_hg38_modv5_noM.seg
+
+while read line; do port_id=$(echo "$line" | cut -f 1); if [ $(grep -x $port_id removed_samples_bcr_portion.txt | wc -l) -eq 0 ]; then echo "$line" >> seg_file/brca_aurora_cr_igv_hg38_modv5_noM.seg; fi; done < <(tail -n+2 ../seg_file/brca_aurora_cr_igv_hg38_modv4_noM.seg)
+```
+
 ## 7.1. Issues
 1. We need discrete CN values. We have only been provided with log2 rations.
 2. MAF files are needed for variant calling. We have them in VCF format.
