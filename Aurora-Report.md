@@ -739,7 +739,7 @@ AUR-AFUO-TTP1-A-1-0	91
 AUR-AFUL-TTM1-A-1-1	141
 ```
 Removing them from current log2CNA
-````
+```
 cut -f 1-22,24-81,84-90,92-140,142- ../data_log2CNAv4.txt > data_log2CNAv5.txt
 sed 's/data_log2CNAv4.txt/data_log2CNAv5.txt/' ../meta_CNA_log2v4.txt > meta_CNA_log2v5.txt
 ```
