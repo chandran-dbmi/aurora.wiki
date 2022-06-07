@@ -755,6 +755,22 @@ head -n1 data_log2CNAv5.txt | cut -f 3- | datamash transpose > sample_list.txt
 cat sample_list.txt | datamash transpose > case_list_cnv.txt
 ```
 
+## RNASeq
+
+RNASeq expression file placed by Anish for cBio upload i.e. `AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormal.txt` is modified to replace BCR Aliquot ID with BCR Portion ID with following commands
+```
+head -n1 ../AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormal.txt | perl -ne 'use strict; use warnings; chomp $_; my @line = split(/\t/, $_); my @port_ids; for(my $i = 2; $i <= $#line; $i++){($port_ids[$i - 2]) = ($line[$i] =~ /(.*?)-R-/);} my $samples = join("\t", @port_ids); print "$line[0]\t$line[1]\t$samples\n";' > AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormalv2.txt
+
+tail -n+2 ../AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormal.txt >> AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormalv2.txt
+
+sed 's/AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormal.txt/AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormalv2.txt/' ../meta_expression_file.txt > meta_expression_filev2.txt
+```
+generate case list
+```
+head -n1 AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormalv2.txt | cut -f 3- | datamash transpose > sample_list.txt
+cat sample_list.txt | datamash transpose > case_list_mrna.txt 
+```
+
 ## 7.1. Issues
 1. We need discrete CN values. We have only been provided with log2 rations.
 2. MAF files are needed for variant calling. We have them in VCF format.
