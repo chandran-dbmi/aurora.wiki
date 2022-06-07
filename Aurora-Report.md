@@ -749,6 +749,11 @@ head -n1 ../seg_file/brca_aurora_cr_igv_hg38_modv4_noM.seg > seg_file/brca_auror
 
 while read line; do port_id=$(echo "$line" | cut -f 1); if [ $(grep -x $port_id removed_samples_bcr_portion.txt | wc -l) -eq 0 ]; then echo "$line" >> seg_file/brca_aurora_cr_igv_hg38_modv5_noM.seg; fi; done < <(tail -n+2 ../seg_file/brca_aurora_cr_igv_hg38_modv4_noM.seg)
 ```
+Generate case list
+```
+head -n1 data_log2CNAv5.txt | cut -f 3- | datamash transpose > sample_list.txt
+cat sample_list.txt | datamash transpose > case_list_cnv.txt
+```
 
 ## 7.1. Issues
 1. We need discrete CN values. We have only been provided with log2 rations.
