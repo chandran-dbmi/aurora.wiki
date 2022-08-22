@@ -708,6 +708,65 @@ cut -f 3 134_freezeset_cbio_minimal_entrezv4.maf | tail -n+2 | sort -u > sample_
 cat sample_list.txt | datamash transpose > case_list_mut.txt
 ```
 
+### Dated July, 2022
+
+cBIO changed the format of MAF file as per their documentation. However, it was later realized, it still accepted the old format, but with warnings. 
+
+The new format details in cBIO documentation:
+https://docs.cbioportal.org/file-formats/#extended-maf-format
+
+To create the new format, following codes were run
+```
+# Raw Extended MAF
+
+cut -f 1-30,35,40,39,43,42,131,132 134_freezeset_TumorBarcodeRenamed.maf > /Users/ras143/Documents/Aurora/cBio/Files_for_cBio/DNASeq/07272025_cbio_format/134_freezeset_raw_cbio_extended.maf
+
+# Adjust Sample Barcodes from Aliquot to Portion Barcodes
+
+cut -f 36,37 134_freezeset_raw_cbio_extended.maf | head -n1 > sample_barcodes.txt
+
+cut -f 36,37 134_freezeset_raw_cbio_extended.maf | tail -n+2 | perl -ne 'use strict; use warnings; chomp $_; my @line = split(/\t/, $_); my ($tum_sm, $norm_sm); if($line[0] =~ /-D-/){($tum_sm) = ($line[0] =~ /(.*?)-D-/);} else{$tum_sm = $line[0];} if($line[1] =~ /-D-/){($norm_sm) = ($line[1] =~ /(.*?)-D-/);} else{$norm_sm = $line[1];} print "$tum_sm\t$norm_sm\n";' >> sample_barcodes.txt
+
+# Column positioning for cbio input
+
+cut 1-15 134_freezeset_raw_cbio_extended.maf > maf_info_1-15_cbio.txt
+
+cut -f 16-31 134_freezeset_raw_cbio_extended.maf > maf_info_18-33_cbio.txt
+
+cut -f 32 134_freezeset_raw_cbio_extended.maf > t_ref_count.txt
+
+cut -f 33 134_freezeset_raw_cbio_extended.maf > t_alt_count.txt
+
+cut -f 34 134_freezeset_raw_cbio_extended.maf > n_ref_count.txt
+
+cut -f 35 134_freezeset_raw_cbio_extended.maf > n_alt_count.txt
+
+paste maf_info_1-15_cbio.txt sample_barcodes.txt maf_info_18-33_cbio.txt t_alt_count.txt t_ref_count.txt n_alt_count.txt n_ref_count.txt > 134_freezeset_cbio_extendedv6.maf
+
+# Add NA to empty fields
+
+perl -ne 'use strict; use warnings; chomp $_; my @line = split(/\t/, $_); for(my $i = 0; $i <= $#line; $i++){if(!($line[$i] =~ /\S+/)){$line[$i] = "NA";}} my $line = join("\t", @line); print "$line\n";' 134_freezeset_cbio_extendedv6.maf > 134_freezeset_cbio_extendedv7.maf 
+
+
+# Chromosome replacement
+
+curl 'https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_assembly_report.txt' --output GCF_000001405.40_GRCh38.p14_assembly_report.txt
+
+sed 's/^M//g' GCF_000001405.40_GRCh38.p14_assembly_report.txt > GCF_000001405.40_GRCh38.p14_assembly_reportv2.txt
+
+echo -ne "Ensembl_chr\tUCSC_chr\n" > ensembl_ucsc_chrnames_hg38.txt
+sed -n '/^# Sequence-Name/, $p' GCF_000001405.40_GRCh38.p14_assembly_report.txt | cut -f 1,10 | tail -n+2 >> ensembl_ucsc_chrnames_hg38.txt
+
+perl column_replace.pl 134_freezeset_cbio_extendedv7.maf ensembl_ucsc_chrnames_hg38.txt 134_freezeset_cbio_extendedv8.maf 5 2
+
+# Add Entrez Gene ID
+
+Rscript add_entrez_dnaseqv2.R
+```
+
+The new format only adds more annotation info for the mutation profile of each gene in cBIO portal. The plots remained unaffected b/w old and new format files. For new cBio format a new cBIO portal was created named "FOR TESTING PURPOSES ONLY"
+
+<img width="1114" alt="Screen Shot 2022-08-22 at 2 31 40 PM" src="https://user-images.githubusercontent.com/32267950/185997114-c64c6d90-b9b0-4901-a6ea-5cdb519f2cbd.png">
 
 ## CNV
 cBio formatted log2CNA file (originally generated Anish; placed in Archive directory) uploaded to Box.
