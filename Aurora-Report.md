@@ -830,9 +830,9 @@ head -n1 AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znorm
 cat sample_list.txt | datamash transpose > case_list_mrna.txt 
 ```
 
-## 7.1. Issues
-1. We need discrete CN values. We have only been provided with log2 rations.
-2. MAF files are needed for variant calling. We have them in VCF format.
+## 7.1. Issues (Resolved)!
+1. We need discrete CN values. We have only been provided with log2 rations. --> cBIO accepts log2 ratios. No need to convert them to discrete values (Rahil Sethi)
+2. MAF files are needed for variant calling. We have them in VCF format. --> VCF files were converted to MAF.
 
 
 # 8. ESTIMATE
