@@ -814,6 +814,54 @@ head -n1 data_log2CNAv5.txt | cut -f 3- | datamash transpose > sample_list.txt
 cat sample_list.txt | datamash transpose > case_list_cnv.txt
 ```
 
+### CNV SEG files
+
+After uploading the CNV SEG files there were scaling issues with seg_mean values, because of which 99% of the regions were displaying CNV in the cBIO. This resulted in Ben's group rerunning the CNV analysis with the new pipeline CNVLOH to fix the issue with segments. 
+
+The new segment files shared by Ben's team member (Manali) were of 2 types: cr.igv.seg, and af.igv.seg. Based on looking at the segment file submitted last time, it came from cr.igv.seg, with application of some filters, which I (Rahil) am not aware of. For example, one of the freezeset samples for WGS A738_A02 has the following values:
+
+cBIO file for A738_A02 begin with
+
+```
+ID      chrom   loc.start       loc.end num.mark        seg.mean
+AUR-AE5H-TTP1-A-1-1     1       92150001        119209000       26622   1.017821
+AUR-AE5H-TTP1-A-1-1     1       121734001       124805000       832     1.043039
+AUR-AE5H-TTP1-A-1-1     1       11002001        92150000        80331   0.89148
+AUR-AE5H-TTP1-A-1-1     7       102691001       118493000       15733   1.142438
+```
+
+Whereas, the previous  cr.igv.seg file begins with 
+
+​```
+Sample  Chromosome      Start   End     Num_Probes      Segment_Mean
+A738_A02        chr1    10001   11000000        10132   0.904594
+A738_A02        chr1    11000001        11002000        2       0.000000
+A738_A02        chr1    11002001        92150000        80331   0.891480
+A738_A02        chr1    92150001        119209000       26622   1.017821
+A738_A02        chr1    119209001       121604000       1440    1.140843
+A738_A02        chr1    121734001       124805000       832     1.043039
+A738_A02        chr1    124820001       124821000       1       0.021989
+​```​
+Since, I don't know what filters were used, I have shared all of the segments from the new cr.igv.seg files for all freezeset samples with the cBIO people (Ramya) to upload in Aurora Project.
+
+Here are the codes that were run to generate the cBIO formatted file
+```
+# Concatenate all cr.igv.seg files
+head -n1 data_cna_hg38_allsm.seg > data_cna_hg38_allsm_cr.seg
+for file in *.cr.igv.seg; do tail -n+2 $file >> data_cna_hg38_allsm_cr.seg; done
+
+# Replace Coord ids with BCR Portion IDs (as was in the previous cBIO file)
+perl column_match_merge8.pl data_cna_hg38_allsm_cr.seg coord_id_bcr_portion_list.txt data_cna_hg38_allsm_cr_with_port_id.seg 1 1
+cut -f 7 data_cna_hg38_allsm_cr_with_port_id.seg > val1.txt
+cut -f 2-6 data_cna_hg38_allsm_cr_with_port_id.seg > val2.txt
+paste val1.txt val2.txt > data_cna_hg38_allsm_cr_port_id_only.txt
+
+# Filter for only WGS freezeset samples
+head -n1 data_cna_hg38_allsm_cr_port_id_only.txt > data_cna_hg38.seg
+grep -F -f freezeset_cbio_cnv_sm.txt data_cna_hg38_allsm_cr_port_id_only.txt >> data_cna_hg38.seg
+```
+
+
 ## RNASeq
 
 RNASeq expression file placed by Anish for cBio upload i.e. `AUR_123_col_norm_batch_corrected_limma_using_RAP101_ps_adjsnormal_znormal.txt` is modified to replace BCR Aliquot ID with BCR Portion ID with following commands
